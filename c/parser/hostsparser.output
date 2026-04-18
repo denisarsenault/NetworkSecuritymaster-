@@ -1,0 +1,178 @@
+State 8 conflicts: 1 shift/reduce
+State 11 conflicts: 1 shift/reduce
+
+
+Grammar
+
+    0 $accept: input END
+
+    1 input: %empty
+    2      | input line
+
+    3 hostnames: HOSTNAME
+    4          | hostnames HOSTNAME
+
+    5 line: rule NEWLINE
+    6     | rule
+    7     | NEWLINE
+    8     | error NEWLINE
+
+    9 rule: ADDRESS hostnames COMMENT
+   10     | ADDRESS hostnames
+   11     | COMMENT
+
+
+Terminals, with rules where they appear
+
+    END (0) 0
+    error (256) 8
+    COMMENT <string> (258) 9 11
+    ADDRESS <string> (259) 9 10
+    HOSTNAME <string> (260) 3 4
+    NEWLINE (261) 5 7 8
+
+
+Nonterminals, with rules where they appear
+
+    $accept (7)
+        on left: 0
+    input (8)
+        on left: 1 2
+        on right: 0 2
+    hostnames <hostentry> (9)
+        on left: 3 4
+        on right: 4 9 10
+    line (10)
+        on left: 5 6 7 8
+        on right: 2
+    rule <hostentry> (11)
+        on left: 9 10 11
+        on right: 5 6
+
+
+State 0
+
+    0 $accept: . input END
+
+    $default  reduce using rule 1 (input)
+
+    input  go to state 1
+
+
+State 1
+
+    0 $accept: input . END
+    2 input: input . line
+
+    END      shift, and go to state 2
+    error    shift, and go to state 3
+    COMMENT  shift, and go to state 4
+    ADDRESS  shift, and go to state 5
+    NEWLINE  shift, and go to state 6
+
+    line  go to state 7
+    rule  go to state 8
+
+
+State 2
+
+    0 $accept: input END .
+
+    $default  accept
+
+
+State 3
+
+    8 line: error . NEWLINE
+
+    NEWLINE  shift, and go to state 9
+
+
+State 4
+
+   11 rule: COMMENT .
+
+    $default  reduce using rule 11 (rule)
+
+
+State 5
+
+    9 rule: ADDRESS . hostnames COMMENT
+   10     | ADDRESS . hostnames
+
+    HOSTNAME  shift, and go to state 10
+
+    hostnames  go to state 11
+
+
+State 6
+
+    7 line: NEWLINE .
+
+    $default  reduce using rule 7 (line)
+
+
+State 7
+
+    2 input: input line .
+
+    $default  reduce using rule 2 (input)
+
+
+State 8
+
+    5 line: rule . NEWLINE
+    6     | rule .
+
+    NEWLINE  shift, and go to state 12
+
+    NEWLINE   [reduce using rule 6 (line)]
+    $default  reduce using rule 6 (line)
+
+
+State 9
+
+    8 line: error NEWLINE .
+
+    $default  reduce using rule 8 (line)
+
+
+State 10
+
+    3 hostnames: HOSTNAME .
+
+    $default  reduce using rule 3 (hostnames)
+
+
+State 11
+
+    4 hostnames: hostnames . HOSTNAME
+    9 rule: ADDRESS hostnames . COMMENT
+   10     | ADDRESS hostnames .
+
+    COMMENT   shift, and go to state 13
+    HOSTNAME  shift, and go to state 14
+
+    COMMENT   [reduce using rule 10 (rule)]
+    $default  reduce using rule 10 (rule)
+
+
+State 12
+
+    5 line: rule NEWLINE .
+
+    $default  reduce using rule 5 (line)
+
+
+State 13
+
+    9 rule: ADDRESS hostnames COMMENT .
+
+    $default  reduce using rule 9 (rule)
+
+
+State 14
+
+    4 hostnames: hostnames HOSTNAME .
+
+    $default  reduce using rule 4 (hostnames)

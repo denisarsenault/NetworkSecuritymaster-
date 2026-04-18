@@ -1,0 +1,87 @@
+## NetworkSecurity, a prototype for Securityhawk-mac
+
+Network Security is a proof-of-concept adds the functionality of adding to 
+host file entries allowing the ability to turn them on and off, as well as add and remove   them.
+
+NetworkSecurity.prefpane was built but not used for System Preferences. When an entry is toggled off,
+it is not commented out in the hosts file, but instead stored in the app's
+preferences storage. This means you will have to uncomment all your unused host
+entries and untoggle them in the prefpane if you want to use them. Comments are
+treated as comments and will never show up in the list of host entries!
+
+Of course NetworkSecurity.prefpane will detect edits you made to the ``private/etc/hosts`` directly and
+merge them into the listing.
+
+Backups of your hosts file are made in ``~/Library/Application Support/Hosts.bcp``  There is Backups of host file saved in this location.  for any reason if authorization fails, or file is locked, backup will be made of host file called host.orig.
+
+## Development hints
+
+###  Compiling the parser
+
+To compile the parser protion of the NetworkSecurity PrefPane, you need to have ``bison`` installed somewhere. The current compiler setting expects bison to be in ``/usr/local/opt/bison/bin/`` for intel, ahd on Apple Silicon it is /opt/homebrew/Cellar/bison/3.8.2/bin/. This is where [Homebrew](https://brew.sh/) installs it (``brew install bison``).
+
+### Catalina Installation
+
+Preparing the app for installation on Catalina (macOS 10.15) or higher is straightforward. Just "Archive" the app from Xcode and go through the normal notarization process.
+
+Preparing the preference pane for installation on Catalina is not that easy. You have to build an installer by using command line tools and deal with all the right developer certificates. Here is a [good description of the process](https://scriptingosx.com/2019/09/notarize-a-command-line-tool/) using a command line tool as an example project.
+
+Bison Install
+
+which bison
+bison --version
+
+2. Install or update bison via Homebrew:
+
+# Install bison
+brew install bison
+
+# Or if already installed, update it
+brew upgrade bison
+
+3. Check where bison is actually installed:
+
+brew --prefix bison
+
+This will show you the actual path (it might be different from what your project expects).
+
+4. Fix the path in your Xcode project:
+
+Option A: Update your PATH Add this to your ~/.zshrc or ~/.bash_profile:
+
+export PATH="/opt/homebrew/bin:$PATH"
+
+Then restart Xcode.
+
+Option B: Set BISON_PATH in Xcode build settings
+
+1. In Xcode, select your project
+2. Go to Build Settings
+3. Search for "BISON_PATH"
+4. Set it to the actual bison path (from step 3), like: /opt/homebrew/bin/bison 
+Option C: Add to your project's build phases If you're using a script build phase, you can add:
+
+export PATH="/opt/homebrew/bin:$PATH"
+
+at the top of your script.
+
+5. Clean and rebuild:
+
+Update:
+
+If using Intel Mac (using /usr/local/ Homebrew prefix, not /opt/homebrew/), and bison 3.8.2 is installed — just at the wrong path in your build settings.
+Verify with:
+bash/usr/local/opt/bison/bin/bison --version
+```
+
+That should return `bison (GNU Bison) 3.8.2`. Then in your Xcode build settings, change `BISON_PATH` to:
+```
+/usr/local/opt/bison/bin/bison
+Or via terminal in your project directory:
+bashsed -i '' 's|/opt/homebrew/Cellar/bison/3.8.2/bin/bison|/usr/local/opt/bison/bin/bison|g' NetworkSecurity.xcodeproj/project.pbxproj
+The original path used the versioned /Cellar/ path which is fragile. The /usr/local/opt/bison/ symlink is the stable Intel Homebrew path that won't break on upgrades.
+
+# In Xcode: Product → Clean Build Folder
+# Then build again
+
+The issue is typically that Xcode is looking for bison at a hardcoded path that doesn't match your actual Homebrew installation. Setting the correct path should resolve the build error.

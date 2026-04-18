@@ -1,0 +1,237 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<document type="com.apple.InterfaceBuilder3.Cocoa.XIB" version="3.0" toolsVersion="21701" targetRuntime="MacOSX.Cocoa" propertyAccessControl="none" useAutolayout="YES">
+    <dependencies>
+        <deployment identifier="macosx"/>
+        <plugIn identifier="com.apple.InterfaceBuilder.CocoaPlugin" version="21701"/>
+        <capability name="documents saved in the Xcode 8 format" minToolsVersion="8.0"/>
+    </dependencies>
+    <objects>
+        <customObject id="-2" userLabel="File's Owner" customClass="NetworkSecurityPrefpane">
+            <connections>
+                <outlet property="_window" destination="12" id="26"/>
+                <outlet property="appController" destination="102" id="154"/>
+                <outlet property="window" destination="12" id="156"/>
+            </connections>
+        </customObject>
+        <customObject id="-1" userLabel="First Responder" customClass="FirstResponder"/>
+        <customObject id="-3" userLabel="Application" customClass="NSObject"/>
+        <window title="&lt;&lt; do not localize &gt;&gt;" allowsToolTipsWhenApplicationIsInactive="NO" autorecalculatesKeyViewLoop="NO" deferred="NO" releasedWhenClosed="NO" visibleAtLaunch="NO" animationBehavior="default" id="12" userLabel="PrefPane">
+            <windowStyleMask key="styleMask" titled="YES" closable="YES" miniaturizable="YES"/>
+            <windowPositionMask key="initialPositionMask" leftStrut="YES" rightStrut="YES" topStrut="YES" bottomStrut="YES"/>
+            <rect key="contentRect" x="176" y="715" width="668" height="512"/>
+            <rect key="screenRect" x="0.0" y="0.0" width="2336" height="1435"/>
+            <value key="minSize" type="size" width="224.66399999999999" height="10"/>
+            <view key="contentView" id="6">
+                <rect key="frame" x="0.0" y="0.0" width="668" height="512"/>
+                <autoresizingMask key="autoresizingMask"/>
+                <subviews>
+                    <box borderType="line" titlePosition="noTitle" translatesAutoresizingMaskIntoConstraints="NO" id="106">
+                        <rect key="frame" x="17" y="68" width="634" height="426"/>
+                        <view key="contentView" id="vdq-rp-dDr">
+                            <rect key="frame" x="4" y="5" width="626" height="418"/>
+                            <autoresizingMask key="autoresizingMask" widthSizable="YES" heightSizable="YES"/>
+                            <subviews>
+                                <button autoresizesSubviews="NO" focusRingType="none" verticalHuggingPriority="750" imageHugsTitle="YES" translatesAutoresizingMaskIntoConstraints="NO" id="111">
+                                    <rect key="frame" x="18" y="13" width="590" height="23"/>
+                                    <buttonCell key="cell" type="smallSquare" bezelStyle="smallSquare" imagePosition="only" alignment="center" borderStyle="border" focusRingType="none" imageScaling="proportionallyDown" inset="2" id="112">
+                                        <behavior key="behavior" pushIn="YES" lightByBackground="YES" lightByGray="YES"/>
+                                        <font key="font" metaFont="system"/>
+                                    </buttonCell>
+                                </button>
+                                <button verticalHuggingPriority="750" imageHugsTitle="YES" translatesAutoresizingMaskIntoConstraints="NO" id="110">
+                                    <rect key="frame" x="18" y="13" width="17" height="23"/>
+                                    <constraints>
+                                        <constraint firstAttribute="height" constant="21" id="IKI-SV-IJf"/>
+                                    </constraints>
+                                    <buttonCell key="cell" type="smallSquare" alternateTitle="Add a hosts entry below selection" bezelStyle="smallSquare" image="NSAddTemplate" imagePosition="overlaps" alignment="center" state="on" borderStyle="border" imageScaling="proportionallyDown" inset="2" id="113">
+                                        <behavior key="behavior" pushIn="YES" lightByBackground="YES" lightByGray="YES"/>
+                                        <font key="font" metaFont="system"/>
+                                        <connections>
+                                            <binding destination="102" name="enabled" keyPath="authenticated" id="142"/>
+                                        </connections>
+                                    </buttonCell>
+                                    <connections>
+                                        <action selector="insertHostEntry:" target="99" id="144"/>
+                                    </connections>
+                                </button>
+                                <button verticalHuggingPriority="750" imageHugsTitle="YES" translatesAutoresizingMaskIntoConstraints="NO" id="109">
+                                    <rect key="frame" x="40" y="13" width="17" height="23"/>
+                                    <buttonCell key="cell" type="smallSquare" bezelStyle="smallSquare" image="NSRemoveTemplate" imagePosition="overlaps" alignment="center" state="on" borderStyle="border" imageScaling="proportionallyDown" inset="2" id="114">
+                                        <behavior key="behavior" pushIn="YES" lightByBackground="YES" lightByGray="YES"/>
+                                        <font key="font" metaFont="system"/>
+                                        <string key="keyEquivalent"></string>
+                                        <connections>
+                                            <action selector="confirmDeleteItem:" target="99" id="171"/>
+                                        </connections>
+                                    </buttonCell>
+                                    <connections>
+                                        <binding destination="102" name="enabled2" keyPath="authenticated" previousBinding="148" id="169">
+                                            <dictionary key="options">
+                                                <integer key="NSMultipleValuesPlaceholder" value="-1"/>
+                                                <integer key="NSNoSelectionPlaceholder" value="-1"/>
+                                                <integer key="NSNotApplicablePlaceholder" value="-1"/>
+                                                <integer key="NSNullPlaceholder" value="-1"/>
+                                            </dictionary>
+                                        </binding>
+                                        <binding destination="99" name="enabled" keyPath="canRemove" id="148"/>
+                                    </connections>
+                                </button>
+                                <scrollView autohidesScrollers="YES" horizontalLineScroll="19" horizontalPageScroll="10" verticalLineScroll="19" verticalPageScroll="10" usesPredominantAxisScrolling="NO" translatesAutoresizingMaskIntoConstraints="NO" id="e3a-HN-b91">
+                                    <rect key="frame" x="18" y="34" width="590" height="368"/>
+                                    <clipView key="contentView" id="Uqm-mI-luT">
+                                        <rect key="frame" x="1" y="1" width="588" height="366"/>
+                                        <autoresizingMask key="autoresizingMask" widthSizable="YES" heightSizable="YES"/>
+                                        <subviews>
+                                            <tableView verticalHuggingPriority="750" allowsExpansionToolTips="YES" columnSelection="YES" multipleSelection="NO" autosaveColumns="NO" headerView="vbL-m5-SBH" id="lCc-S7-Y57">
+                                                <rect key="frame" x="0.0" y="0.0" width="601" height="341"/>
+                                                <autoresizingMask key="autoresizingMask" widthSizable="YES" heightSizable="YES"/>
+                                                <size key="intercellSpacing" width="3" height="2"/>
+                                                <color key="backgroundColor" name="controlBackgroundColor" catalog="System" colorSpace="catalog"/>
+                                                <color key="gridColor" name="gridColor" catalog="System" colorSpace="catalog"/>
+                                                <tableColumns>
+                                                    <tableColumn width="300" minWidth="40" maxWidth="1000" id="2cX-DG-ekV">
+                                                        <tableHeaderCell key="headerCell" lineBreakMode="truncatingTail" borderStyle="border" alignment="left" title="IP Address">
+                                                            <color key="textColor" name="headerTextColor" catalog="System" colorSpace="catalog"/>
+                                                            <color key="backgroundColor" name="headerColor" catalog="System" colorSpace="catalog"/>
+                                                        </tableHeaderCell>
+                                                        <textFieldCell key="dataCell" lineBreakMode="truncatingTail" selectable="YES" editable="YES" title="Text Cell" id="FaI-jq-uuM">
+                                                            <font key="font" metaFont="cellTitle"/>
+                                                            <color key="textColor" name="controlTextColor" catalog="System" colorSpace="catalog"/>
+                                                            <color key="backgroundColor" name="controlBackgroundColor" catalog="System" colorSpace="catalog"/>
+                                                        </textFieldCell>
+                                                        <tableColumnResizingMask key="resizingMask" resizeWithTable="YES" userResizable="YES"/>
+                                                        <connections>
+                                                            <binding destination="99" name="value" keyPath="arrangedObjects.address" id="soD-tL-BWc">
+                                                                <dictionary key="options">
+                                                                    <bool key="NSValidatesImmediately" value="YES"/>
+                                                                </dictionary>
+                                                            </binding>
+                                                            <binding destination="102" name="enabled" keyPath="authenticated" id="Zlb-m3-jvd"/>
+                                                        </connections>
+                                                    </tableColumn>
+                                                    <tableColumn width="230" minWidth="10" maxWidth="3.4028234663852886e+38" id="h3b-vn-bLp">
+                                                        <tableHeaderCell key="headerCell" lineBreakMode="truncatingTail" borderStyle="border" alignment="left" title="Hostname">
+                                                            <color key="textColor" name="headerTextColor" catalog="System" colorSpace="catalog"/>
+                                                            <color key="backgroundColor" white="0.0" alpha="0.0" colorSpace="custom" customColorSpace="genericGamma22GrayColorSpace"/>
+                                                        </tableHeaderCell>
+                                                        <textFieldCell key="dataCell" lineBreakMode="truncatingTail" selectable="YES" editable="YES" alignment="left" title="Text Cell" id="oBC-88-DM7">
+                                                            <font key="font" metaFont="cellTitle"/>
+                                                            <color key="textColor" name="controlTextColor" catalog="System" colorSpace="catalog"/>
+                                                            <color key="backgroundColor" name="controlBackgroundColor" catalog="System" colorSpace="catalog"/>
+                                                        </textFieldCell>
+                                                        <tableColumnResizingMask key="resizingMask" resizeWithTable="YES" userResizable="YES"/>
+                                                        <connections>
+                                                            <binding destination="99" name="value" keyPath="arrangedObjects.hostnames" id="hFJ-nX-1fq">
+                                                                <dictionary key="options">
+                                                                    <bool key="NSValidatesImmediately" value="YES"/>
+                                                                </dictionary>
+                                                            </binding>
+                                                            <binding destination="102" name="enabled" keyPath="authenticated" id="BEe-06-4bW"/>
+                                                        </connections>
+                                                    </tableColumn>
+                                                    <tableColumn width="53" minWidth="40" maxWidth="1000" id="PJ8-A3-VaR">
+                                                        <tableHeaderCell key="headerCell" lineBreakMode="truncatingTail" borderStyle="border" title="Use">
+                                                            <color key="textColor" name="headerTextColor" catalog="System" colorSpace="catalog"/>
+                                                            <color key="backgroundColor" name="headerColor" catalog="System" colorSpace="catalog"/>
+                                                        </tableHeaderCell>
+                                                        <buttonCell key="dataCell" type="check" bezelStyle="regularSquare" imagePosition="only" state="on" inset="2" id="rvx-t2-Ma5">
+                                                            <behavior key="behavior" pushIn="YES" changeContents="YES" lightByContents="YES"/>
+                                                            <font key="font" metaFont="cellTitle"/>
+                                                        </buttonCell>
+                                                        <tableColumnResizingMask key="resizingMask" resizeWithTable="YES" userResizable="YES"/>
+                                                        <connections>
+                                                            <binding destination="99" name="value" keyPath="arrangedObjects.use" id="PDn-WO-RKA"/>
+                                                            <binding destination="102" name="enabled" keyPath="authenticated" id="uyG-4I-zRZ"/>
+                                                        </connections>
+                                                    </tableColumn>
+                                                </tableColumns>
+                                                <connections>
+                                                    <binding destination="102" name="enabled" keyPath="authenticated" id="J7S-Aq-ubx"/>
+                                                    <outlet property="dataSource" destination="161" id="47A-Rj-ZG0"/>
+                                                </connections>
+                                            </tableView>
+                                        </subviews>
+                                    </clipView>
+                                    <scroller key="horizontalScroller" wantsLayer="YES" verticalHuggingPriority="750" horizontal="YES" id="k4L-0E-amu">
+                                        <rect key="frame" x="1" y="351" width="588" height="16"/>
+                                        <autoresizingMask key="autoresizingMask"/>
+                                    </scroller>
+                                    <scroller key="verticalScroller" hidden="YES" wantsLayer="YES" verticalHuggingPriority="750" doubleValue="1" horizontal="NO" id="kyz-xf-jqH">
+                                        <rect key="frame" x="224" y="17" width="15" height="102"/>
+                                        <autoresizingMask key="autoresizingMask"/>
+                                    </scroller>
+                                    <tableHeaderView key="headerView" wantsLayer="YES" id="vbL-m5-SBH">
+                                        <rect key="frame" x="0.0" y="0.0" width="601" height="25"/>
+                                        <autoresizingMask key="autoresizingMask"/>
+                                    </tableHeaderView>
+                                </scrollView>
+                            </subviews>
+                            <constraints>
+                                <constraint firstItem="109" firstAttribute="leading" secondItem="vdq-rp-dDr" secondAttribute="leading" constant="40" id="1Bj-B9-zMb"/>
+                                <constraint firstItem="110" firstAttribute="top" secondItem="111" secondAttribute="top" id="2nu-zL-pk7"/>
+                                <constraint firstAttribute="trailing" relation="greaterThanOrEqual" secondItem="109" secondAttribute="trailing" constant="20" symbolic="YES" id="5VU-jv-UDT"/>
+                                <constraint firstItem="111" firstAttribute="bottom" secondItem="110" secondAttribute="bottom" id="8Hd-y6-8Ah"/>
+                                <constraint firstItem="e3a-HN-b91" firstAttribute="trailing" secondItem="111" secondAttribute="trailing" id="AsE-sJ-7v8"/>
+                                <constraint firstItem="e3a-HN-b91" firstAttribute="top" secondItem="vdq-rp-dDr" secondAttribute="top" constant="16" id="ELF-Yr-AtG"/>
+                                <constraint firstItem="110" firstAttribute="firstBaseline" secondItem="109" secondAttribute="firstBaseline" id="Ec5-KH-WRe"/>
+                                <constraint firstItem="e3a-HN-b91" firstAttribute="centerX" secondItem="vdq-rp-dDr" secondAttribute="centerX" id="X98-cq-Eva"/>
+                                <constraint firstItem="110" firstAttribute="baseline" secondItem="109" secondAttribute="baseline" id="YRZ-c7-KeL"/>
+                                <constraint firstItem="109" firstAttribute="leading" relation="greaterThanOrEqual" secondItem="110" secondAttribute="trailing" constant="5" id="Z3u-Pi-KCi"/>
+                                <constraint firstAttribute="bottom" secondItem="e3a-HN-b91" secondAttribute="bottom" constant="34" id="dE3-Ms-jU8"/>
+                                <constraint firstItem="e3a-HN-b91" firstAttribute="leading" secondItem="110" secondAttribute="leading" id="heX-9S-HSs"/>
+                                <constraint firstItem="111" firstAttribute="leading" secondItem="110" secondAttribute="leading" id="kqb-wu-nPz"/>
+                                <constraint firstItem="e3a-HN-b91" firstAttribute="leading" secondItem="vdq-rp-dDr" secondAttribute="leading" constant="18" id="o1G-th-ayr"/>
+                                <constraint firstAttribute="bottom" secondItem="110" secondAttribute="bottom" constant="14" id="qkW-0e-q42"/>
+                            </constraints>
+                        </view>
+                    </box>
+                    <customView focusRingType="none" translatesAutoresizingMaskIntoConstraints="NO" id="107" customClass="SFAuthorizationView">
+                        <rect key="frame" x="30" y="24" width="608" height="40"/>
+                    </customView>
+                </subviews>
+                <constraints>
+                    <constraint firstItem="106" firstAttribute="leading" secondItem="6" secondAttribute="leading" constant="20" symbolic="YES" id="DkE-uV-d3e"/>
+                    <constraint firstItem="106" firstAttribute="centerX" secondItem="107" secondAttribute="centerX" id="JLH-IK-FgS"/>
+                    <constraint firstAttribute="trailing" secondItem="106" secondAttribute="trailing" constant="20" symbolic="YES" id="Ojw-qG-sDg"/>
+                    <constraint firstItem="107" firstAttribute="top" secondItem="6" secondAttribute="top" constant="448" id="R14-sd-yuC"/>
+                    <constraint firstItem="106" firstAttribute="top" secondItem="6" secondAttribute="top" constant="20" symbolic="YES" id="Taq-Jp-fd5"/>
+                    <constraint firstItem="107" firstAttribute="leading" secondItem="6" secondAttribute="leading" constant="30" id="beo-P8-sXJ"/>
+                    <constraint firstItem="107" firstAttribute="top" secondItem="106" secondAttribute="bottom" constant="8" symbolic="YES" id="mZT-GM-ll7"/>
+                    <constraint firstAttribute="bottom" secondItem="107" secondAttribute="bottom" constant="24" id="pZJ-TQ-cZb"/>
+                </constraints>
+            </view>
+            <connections>
+                <outlet property="delegate" destination="-2" id="170"/>
+            </connections>
+            <point key="canvasLocation" x="224" y="128"/>
+        </window>
+        <arrayController objectClassName="NLPERMANENTMARKERSHOSTSHostEntry" preservesSelection="NO" avoidsEmptySelection="NO" clearsFilterPredicateOnInsertion="NO" id="99" customClass="NetworkSecurityListController">
+            <declaredKeys>
+                <string>use</string>
+                <string>address</string>
+                <string>hostnames</string>
+            </declaredKeys>
+            <classReference key="objectClass" className="NLPERMANENTMARKERSHOSTSHostEntry"/>
+            <connections>
+                <binding destination="161" name="contentArray" keyPath="hosts" id="164"/>
+                <outlet property="tableView" destination="lCc-S7-Y57" id="IBM-Ol-qXT"/>
+            </connections>
+        </arrayController>
+        <customObject id="101" customClass="NSFontManager"/>
+        <customObject id="102" customClass="NetworkSecurityAppController">
+            <connections>
+                <outlet property="authorizationView" destination="107" id="153"/>
+                <outlet property="hostfile" destination="161" id="165"/>
+            </connections>
+        </customObject>
+        <customObject id="161" customClass="NetworkSecurityFileModel">
+            <connections>
+                <outlet property="controller" destination="99" id="162"/>
+            </connections>
+        </customObject>
+    </objects>
+    <resources>
+        <image name="NSAddTemplate" width="18" height="16"/>
+        <image name="NSRemoveTemplate" width="18" height="4"/>
+    </resources>
+</document>
